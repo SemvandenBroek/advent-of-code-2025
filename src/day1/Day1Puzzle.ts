@@ -1,4 +1,4 @@
-import { InputError, Puzzle } from "../Puzzle.js";
+import { Puzzle, PuzzleInputError } from "../Puzzle.js";
 
 interface Day1PuzzleSolution {
   totalZeroes: number;
@@ -14,13 +14,15 @@ export class Day1Puzzle extends Puzzle<Day1PuzzleSolution> {
 
     for (const line of lines) {
       const match = line.match(lineRegex);
-      if (!match) continue;
+      if (match === null) {
+        throw new PuzzleInputError(line);
+      }
 
       const direction = match[1];
       const steps = match[2];
 
       if (direction === undefined || steps === undefined) {
-        throw new InputError("Invalid input line");
+        throw new PuzzleInputError(line);
       }
 
       if (direction === "L") {
@@ -40,16 +42,10 @@ export class Day1Puzzle extends Puzzle<Day1PuzzleSolution> {
   }
 
   private rotateLeft(steps: number): void {
-    this.dialPosition -= steps;
-    if (this.dialPosition < 0) {
-      this.dialPosition += 100;
-    }
+    this.dialPosition = (this.dialPosition + steps) % 100;
   }
 
   private rotateRight(steps: number): void {
-    this.dialPosition += steps;
-    if (this.dialPosition >= 100) {
-      this.dialPosition -= 100;
-    }
+    this.dialPosition = (this.dialPosition - steps) % 100;
   }
 }

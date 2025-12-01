@@ -4,7 +4,7 @@ import { Day1Puzzle } from "./Day1Puzzle.js";
 
 describe("Day1Puzzle", () => {
   describe("solution", () => {
-    it("should return the correct amount of rotations", () => {
+    it("should return the correct amount of 0 encountered for example input", () => {
       const exampleInput = [
         "L68",
         "L30",
@@ -24,8 +24,13 @@ describe("Day1Puzzle", () => {
       expect(solution.totalZeroes).to.equal(3);
     });
 
-    // it("should return the correct final position", () => {
-    //   const actualInput = fs.readFileSync("./src/day1/input.txt", "utf8");
-    // });
+    it("should return the correct amount of 0 encountered for actual input", () => {
+      const actualInput = fs.readFileSync("./src/day1/input.txt", "utf8");
+
+      const puzzle = new Day1Puzzle(actualInput);
+      const solution = puzzle.solution();
+
+      expect(solution.totalZeroes).to.equal(1120);
+    });
   });
 });

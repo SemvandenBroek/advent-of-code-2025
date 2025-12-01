@@ -1,4 +1,4 @@
-export class InputError extends Error {
+export class PuzzleInputError extends Error {
   private input: string;
 
   constructor(input: string) {
