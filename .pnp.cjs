@@ -29,6 +29,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./",\
         "packageDependencies": [\
           ["@eslint/js", "npm:9.39.1"],\
+          ["@types/node", "npm:24.10.1"],\
           ["advent-of-code-2025", "workspace:."],\
           ["eslint", "virtual:b91a8f1df457dc3511f8ca884f7dabe524f3e4916895de0488e2092ab0effe5db43cec0bc4c7107e57b6d635d795b10d87c1f731283344b9ba2ba99f1e4da231#npm:9.39.1"],\
           ["eslint-config-prettier", "virtual:b91a8f1df457dc3511f8ca884f7dabe524f3e4916895de0488e2092ab0effe5db43cec0bc4c7107e57b6d635d795b10d87c1f731283344b9ba2ba99f1e4da231#npm:10.1.8"],\
@@ -731,6 +732,16 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@types/node", [\
+      ["npm:24.10.1", {\
+        "packageLocation": "../../.yarn/berry/cache/@types-node-npm-24.10.1-d514f50dfd-10c0.zip/node_modules/@types/node/",\
+        "packageDependencies": [\
+          ["@types/node", "npm:24.10.1"],\
+          ["undici-types", "npm:7.16.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@typescript-eslint/eslint-plugin", [\
       ["npm:8.48.0", {\
         "packageLocation": "../../.yarn/berry/cache/@typescript-eslint-eslint-plugin-npm-8.48.0-1ac1de2061-10c0.zip/node_modules/@typescript-eslint/eslint-plugin/",\
@@ -1113,6 +1124,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./",\
         "packageDependencies": [\
           ["@eslint/js", "npm:9.39.1"],\
+          ["@types/node", "npm:24.10.1"],\
           ["advent-of-code-2025", "workspace:."],\
           ["eslint", "virtual:b91a8f1df457dc3511f8ca884f7dabe524f3e4916895de0488e2092ab0effe5db43cec0bc4c7107e57b6d635d795b10d87c1f731283344b9ba2ba99f1e4da231#npm:9.39.1"],\
           ["eslint-config-prettier", "virtual:b91a8f1df457dc3511f8ca884f7dabe524f3e4916895de0488e2092ab0effe5db43cec0bc4c7107e57b6d635d795b10d87c1f731283344b9ba2ba99f1e4da231#npm:10.1.8"],\
@@ -2668,6 +2680,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["undici-types", [\
+      ["npm:7.16.0", {\
+        "packageLocation": "../../.yarn/berry/cache/undici-types-npm-7.16.0-0e23b08124-10c0.zip/node_modules/undici-types/",\
+        "packageDependencies": [\
+          ["undici-types", "npm:7.16.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["unique-filename", [\
       ["npm:5.0.0", {\
         "packageLocation": "../../.yarn/berry/cache/unique-filename-npm-5.0.0-605f54f18e-10c0.zip/node_modules/unique-filename/",\
@@ -2712,7 +2733,7 @@ const RAW_RUNTIME_STATE =
           ["@types/jiti", null],\
           ["@types/less", null],\
           ["@types/lightningcss", null],\
-          ["@types/node", null],\
+          ["@types/node", "npm:24.10.1"],\
           ["@types/sass", null],\
           ["@types/sass-embedded", null],\
           ["@types/stylus", null],\
@@ -2781,7 +2802,7 @@ const RAW_RUNTIME_STATE =
           ["@types/edge-runtime__vm", null],\
           ["@types/happy-dom", null],\
           ["@types/jsdom", null],\
-          ["@types/node", null],\
+          ["@types/node", "npm:24.10.1"],\
           ["@types/opentelemetry__api", null],\
           ["@types/vitest__browser-playwright", null],\
           ["@types/vitest__browser-preview", null],\
