@@ -2,33 +2,79 @@ import { Puzzle, PuzzleInputError } from "../Puzzle.js";
 
 interface Day1PuzzleSolution {
   totalZeroes: number;
+  method0x434C49434BZeroes: number;
+}
+
+interface Rotation {
+  direction: "L" | "R";
+  steps: number;
 }
 
 export class Day1Puzzle extends Puzzle<Day1PuzzleSolution> {
   private dialPosition = 50;
 
-  solution(): Day1PuzzleSolution {
+  get currentDialPosition(): number {
+    return Math.abs(this.dialPosition);
+  }
+
+  set currentDialPosition(position: number) {
+    this.dialPosition = position;
+  }
+
+  solution(input: string): Day1PuzzleSolution {
     const lineRegex = /([LR])(\d+)/;
-    const lines = this.input.split("\n");
-    let totalZeroes = 0;
+    const lines = input.split("\n");
+
+    const rotations: Rotation[] = [];
 
     for (const line of lines) {
       const match = line.match(lineRegex);
       if (match === null) {
-        throw new PuzzleInputError(line);
+        throw new PuzzleInputError(line, "No match found on line");
       }
 
       const direction = match[1];
       const steps = match[2];
 
-      if (direction === undefined || steps === undefined) {
-        throw new PuzzleInputError(line);
+      const parsedRotation = {
+        direction,
+        steps,
+      };
+
+      if (!this.isRotation(parsedRotation)) {
+        throw new PuzzleInputError(line, "Parsed rotation is invalid");
       }
 
-      if (direction === "L") {
-        this.rotateLeft(parseInt(steps));
-      } else if (direction === "R") {
-        this.rotateRight(parseInt(steps));
+      rotations.push({
+        direction: parsedRotation.direction,
+        steps: parseInt(parsedRotation.steps, 10),
+      });
+    }
+
+    return {
+      totalZeroes: this.solutionPart1(rotations),
+      method0x434C49434BZeroes: this.solutionPart2(rotations),
+    };
+  }
+
+  private isRotation(input: object): input is Rotation {
+    return (
+      "direction" in input &&
+      "steps" in input &&
+      typeof input.direction === "string" &&
+      ["R", "L"].includes(input.direction)
+    );
+  }
+
+  private solutionPart1(rotations: Rotation[]): number {
+    this.dialPosition = 50;
+
+    let totalZeroes = 0;
+    for (const rotation of rotations) {
+      if (rotation.direction === "L") {
+        this.rotateLeft(rotation.steps);
+      } else if (rotation.direction === "R") {
+        this.rotateRight(rotation.steps);
       }
 
       if (this.dialPosition === 0) {
@@ -36,16 +82,57 @@ export class Day1Puzzle extends Puzzle<Day1PuzzleSolution> {
       }
     }
 
-    return {
-      totalZeroes,
-    };
+    return totalZeroes;
   }
 
-  private rotateLeft(steps: number): void {
-    this.dialPosition = (this.dialPosition + steps) % 100;
+  private solutionPart2(rotations: Rotation[]): number {
+    this.dialPosition = 50;
+
+    let totalZeroes = 0;
+    for (const rotation of rotations) {
+      totalZeroes += this.rotationPassesZeroAmount(rotation);
+    }
+
+    return totalZeroes;
   }
 
-  private rotateRight(steps: number): void {
-    this.dialPosition = (this.dialPosition - steps) % 100;
+  public rotationPassesZeroAmount(rotation: Rotation): number {
+    let totalZeroes = 0;
+    let stepsRemaining = rotation.steps;
+
+    while (stepsRemaining > 0) {
+      const stepsToZero = this.stepsToZero(rotation);
+
+      if (rotation.direction === "L") {
+        this.rotateLeft(Math.min(stepsRemaining, stepsToZero));
+      } else if (rotation.direction === "R") {
+        this.rotateRight(Math.min(stepsRemaining, stepsToZero));
+      }
+
+      if (stepsRemaining < stepsToZero) {
+        break;
+      }
+
+      stepsRemaining -= stepsToZero;
+      totalZeroes++;
+    }
+
+    return totalZeroes;
+  }
+
+  public stepsToZero(direction: Rotation["direction"]): number {
+    if (direction === "L") {
+      return this.dialPosition === 0 ? 99 : this.dialPosition;
+    } else {
+      return this.dialPosition === 100 ? 99 : 100 - this.dialPosition;
+    }
+  }
+
+  public rotateLeft(steps: number): void {
+    this.dialPosition = (((this.dialPosition - steps) % 100) + 100) % 100;
+  }
+
+  public rotateRight(steps: number): void {
+    this.dialPosition = (((this.dialPosition + steps) % 100) + 100) % 100;
   }
 }
