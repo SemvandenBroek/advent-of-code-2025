@@ -52,62 +52,98 @@ describe("Day1Puzzle", () => {
 
       expect(solution.method0x434C49434BZeroes).to.equal(6);
     });
+
+    it("should point to 0 ten times for specific input for method 0x434C49434B", () => {
+      const specificInput = ["R1000"];
+
+      const puzzle = new Day1Puzzle();
+      const solution = puzzle.solution(specificInput.join("\n"));
+      expect(solution.method0x434C49434BZeroes).to.equal(10);
+      expect(puzzle.currentDialPosition).to.equal(50);
+    });
+
+    it("should return the correct amount of 0 encountered for actual input for method 0x434C49434B", () => {
+      const actualInput = fs.readFileSync("./src/day1/input.txt", "utf8");
+
+      const puzzle = new Day1Puzzle();
+      const solution = puzzle.solution(actualInput);
+
+      expect(solution.method0x434C49434BZeroes).to.equal(6554);
+    });
   });
 
   describe("rotationPassesZeroAmount", () => {
-    it.each<{
-      name: string;
-      rotation: { steps: number; direction: "L" | "R" };
-      expectedZeroCount: number;
-      finalDialPosition: number;
-    }>([
-      {
-        name: "Left",
-        rotation: { steps: 49, direction: "L" },
-        expectedZeroCount: 0,
-        finalDialPosition: 1,
-      },
-      {
-        name: "Right",
-        rotation: { steps: 49, direction: "R" },
-        expectedZeroCount: 0,
-        finalDialPosition: 99,
-      },
-      {
-        name: "Left",
-        rotation: { steps: 50, direction: "L" },
-        expectedZeroCount: 1,
-        finalDialPosition: 0,
-      },
-      {
-        name: "Right",
-        rotation: { steps: 50, direction: "R" },
-        expectedZeroCount: 1,
-        finalDialPosition: 0,
-      },
-      {
-        name: "Left",
-        rotation: { steps: 150, direction: "L" },
-        expectedZeroCount: 2,
-        finalDialPosition: 0,
-      },
-      {
-        name: "Right",
-        rotation: { steps: 150, direction: "R" },
-        expectedZeroCount: 2,
-        finalDialPosition: 0,
-      },
-    ])(
-      "should pass 0 a total amount of $expectedZeroCount times for a $name rotation of $rotation.steps steps",
-      ({ rotation, expectedZeroCount, finalDialPosition }) => {
-        const puzzle = new Day1Puzzle();
+    it("should pass 0 a total amount of 0 times for a Left rotation of 49 steps", () => {
+      const puzzle = new Day1Puzzle();
 
-        const result = puzzle.rotationPassesZeroAmount(rotation);
+      const result = puzzle.rotationPassesZeroAmount({
+        steps: 49,
+        direction: "L",
+      });
 
-        expect(result).toEqual(expectedZeroCount);
-        expect(puzzle.currentDialPosition).toEqual(finalDialPosition);
-      },
-    );
+      expect(result).toEqual(0);
+      expect(puzzle.currentDialPosition).toEqual(1);
+    });
+
+    it("should pass 0 a total amount of 0 times for a Right rotation of 49 steps", () => {
+      const puzzle = new Day1Puzzle();
+
+      const result = puzzle.rotationPassesZeroAmount({
+        steps: 49,
+        direction: "R",
+      });
+
+      expect(result).toEqual(0);
+      expect(puzzle.currentDialPosition).toEqual(99);
+    });
+
+    it("should pass 0 a total amount of 1 time for a Left rotation of 50 steps", () => {
+      const puzzle = new Day1Puzzle();
+
+      const result = puzzle.rotationPassesZeroAmount({
+        steps: 50,
+        direction: "L",
+      });
+
+      expect(result).toEqual(1);
+      expect(puzzle.currentDialPosition).toEqual(0);
+    });
+
+    it("should pass 0 a total amount of 1 time for a Right rotation of 50 steps", () => {
+      const puzzle = new Day1Puzzle();
+
+      const result = puzzle.rotationPassesZeroAmount({
+        steps: 50,
+        direction: "R",
+      });
+
+      expect(result).toEqual(1);
+      expect(puzzle.currentDialPosition).toEqual(0);
+    });
+
+    it("should pass 0 a total amount of 2 times for a Left rotation of 150 steps", () => {
+      const puzzle = new Day1Puzzle();
+
+      const result = puzzle.rotationPassesZeroAmount({
+        steps: 150,
+        direction: "L",
+      });
+
+      expect(result).toEqual(2);
+      expect(puzzle.currentDialPosition).toEqual(0);
+    });
+
+    it("should pass 0 a total amount of 2 times for a Right rotation of 150 steps", () => {
+      const puzzle = new Day1Puzzle();
+
+      const result = puzzle.rotationPassesZeroAmount({
+        steps: 150,
+        direction: "R",
+      });
+
+      expect(result).toEqual(2);
+      expect(puzzle.currentDialPosition).toEqual(0);
+    });
   });
 
   describe("rotateLeft", () => {
@@ -154,14 +190,43 @@ describe("Day1Puzzle", () => {
     it("should take 50 steps to reach 0 when rotating left from position 50", () => {
       const puzzle = new Day1Puzzle();
 
+      puzzle.currentDialPosition = 50;
       expect(puzzle.stepsToZero("L")).to.equal(50);
     });
 
-    it("should take 99 steps to reach 0 when rotating left from position 100", () => {
+    it("should take 100 steps to reach 0 when rotating left from position 100", () => {
       const puzzle = new Day1Puzzle();
 
       puzzle.currentDialPosition = 100;
-      expect(puzzle.stepsToZero("L")).to.equal(50);
+      expect(puzzle.stepsToZero("L")).to.equal(100);
+    });
+
+    it("should take 101 steps to reach 0 when rotating left from position 0", () => {
+      const puzzle = new Day1Puzzle();
+
+      puzzle.currentDialPosition = 0;
+      expect(puzzle.stepsToZero("L")).to.equal(101);
+    });
+
+    it("should take 50 steps to reach 0 when rotating right from position 50", () => {
+      const puzzle = new Day1Puzzle();
+
+      puzzle.currentDialPosition = 50;
+      expect(puzzle.stepsToZero("R")).to.equal(50);
+    });
+
+    it("should take 1 steps to reach 0 when rotating right from position 100", () => {
+      const puzzle = new Day1Puzzle();
+
+      puzzle.currentDialPosition = 100;
+      expect(puzzle.stepsToZero("R")).to.equal(1);
+    });
+
+    it("should take 100 steps to reach 0 when rotating right from position 0", () => {
+      const puzzle = new Day1Puzzle();
+
+      puzzle.currentDialPosition = 0;
+      expect(puzzle.stepsToZero("R")).to.equal(100);
     });
   });
 });

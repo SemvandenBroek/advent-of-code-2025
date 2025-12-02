@@ -90,7 +90,28 @@ export class Day1Puzzle extends Puzzle<Day1PuzzleSolution> {
 
     let totalZeroes = 0;
     for (const rotation of rotations) {
-      totalZeroes += this.rotationPassesZeroAmount(rotation);
+      // totalZeroes += this.rotationPassesZeroAmount(rotation);
+      totalZeroes += this.countZeroPassed(rotation);
+    }
+
+    return totalZeroes;
+  }
+
+  private countZeroPassed(rotation: Rotation): number {
+    let totalZeroes = 0;
+    let stepsRemaining = rotation.steps;
+
+    while (stepsRemaining > 0) {
+      if (rotation.direction === "L") {
+        this.rotateLeft(1);
+      } else {
+        this.rotateRight(1);
+      }
+
+      if (this.dialPosition === 0) {
+        totalZeroes++;
+      }
+      stepsRemaining--;
     }
 
     return totalZeroes;
@@ -101,20 +122,22 @@ export class Day1Puzzle extends Puzzle<Day1PuzzleSolution> {
     let stepsRemaining = rotation.steps;
 
     while (stepsRemaining > 0) {
-      const stepsToZero = this.stepsToZero(rotation);
+      const stepsToZero = this.stepsToZero(rotation.direction);
+
+      // Rotate AT MOST the remaining steps or steps to 0, whichever is smaller
+      const rotateSteps = Math.min(stepsRemaining, stepsToZero);
 
       if (rotation.direction === "L") {
-        this.rotateLeft(Math.min(stepsRemaining, stepsToZero));
+        this.rotateLeft(rotateSteps);
       } else if (rotation.direction === "R") {
-        this.rotateRight(Math.min(stepsRemaining, stepsToZero));
+        this.rotateRight(rotateSteps);
       }
 
-      if (stepsRemaining < stepsToZero) {
-        break;
+      if (this.dialPosition === 0) {
+        totalZeroes++;
       }
 
       stepsRemaining -= stepsToZero;
-      totalZeroes++;
     }
 
     return totalZeroes;
@@ -122,9 +145,9 @@ export class Day1Puzzle extends Puzzle<Day1PuzzleSolution> {
 
   public stepsToZero(direction: Rotation["direction"]): number {
     if (direction === "L") {
-      return this.dialPosition === 0 ? 99 : this.dialPosition;
+      return this.dialPosition === 0 ? 101 : this.dialPosition;
     } else {
-      return this.dialPosition === 100 ? 99 : 100 - this.dialPosition;
+      return this.dialPosition === 100 ? 1 : 100 - this.dialPosition;
     }
   }
 
